@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="{{ shop.locale | split: "_" | first }}">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="{{ settings.color_accent }}" />
+    <title>{% if page_title %}{{ page_title }} — {% endif %}{{ shop.name }}</title>
+
+    <!-- Preconnect for fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Playfair+Display:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+    <!-- Theme CSS -->
+    {{ 'complexe.css' | asset_url | stylesheet_tag }}
+
+    <!-- Critical inline styles (small) -->
+    <style>
+      :root{
+        --black: {{ settings.color_background | default: "#0C0C0C" }};
+        --white: {{ settings.color_text | default: "#EAEAEA" }};
+        --gold-start: {{ settings.gold_gradient_start | default: "#D4AF37" }};
+        --gold-end: {{ settings.gold_gradient_end | default: "#F5E7B2" }};
+        --accent: var(--gold-start);
+        --font-serif: "Playfair Display", serif;
+        --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      }
+      html,body{background:var(--black);color:var(--white);-webkit-font-smoothing:antialiased;}
+    </style>
+
+    {% if content_for_header %}{{ content_for_header }}{% endif %}
+  </head>
+
+  <body class="complexe-theme" aria-label="COMPLEXE theme">
+    <header class="site-header" role="banner" aria-label="Main header">
+      <div class="header-inner">
+        <a class="brand" href="{{ routes.root_url }}">
+          {% if settings.logo != blank %}
+            <img src="{{ settings.logo | img_url: '300x' }}" alt="{{ shop.name }} logo" class="brand-logo" />
+          {% else %}
+            <span class="brand-text" aria-hidden="true">COMPLEXE</span>
+          {% endif %}
+        </a>
+
+        <nav class="main-nav" role="navigation" aria-label="Primary">
+          {% if linklists[settings.main_linklist] %}
+            <ul class="nav-list">
+              {% for link in linklists[settings.main_linklist].links %}
+                <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </nav>
+
+        <div class="header-actions">
+          <button id="nav-toggle" class="icon-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M3 6h18M3 12h18M3 18h18"/></svg>
+          </button>
+
+          <a href="/cart" class="icon-btn cart-btn" aria-label="View cart">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6h15l-1.5 9h-12zM6 6L5 3H2"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div id="mobile-nav" class="mobile-nav" hidden>
+        {% if linklists[settings.main_linklist] %}
+          <ul class="mobile-nav-list">
+            {% for link in linklists[settings.main_linklist].links %}
+              <li><a href="{{ link.url }}">{{ link.title }}</a></li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+      </div>
+    </header>
+
+    <main id="main" role="main">
+      {% section 'hero-complexe' %}
+      {{ content_for_layout }}
+    </main>
+
+    <footer class="site-footer" role="contentinfo" aria-label="Footer">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          {% if settings.logo != blank %}
+            <img src="{{ settings.logo | img_url: '200x' }}" alt="{{ shop.name }} logo" />
+          {% else %}
+            <h2 class="brand-footer">COMPLEXE</h2>
+          {% endif %}
+          <p class="muted">Luxury Sculpting Technology — {{ shop.name }}</p>
+        </div>
+
+        <div class="footer-links">
+          <ul>
+            <li><a href="/policies/privacy-policy">Privacy</a></li>
+            <li><a href="/policies/refund-policy">Returns</a></li>
+            <li><a href="/pages/contact">Contact</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-copy">
+          <p>&copy; {{ 'now' | date: "%Y" }} {{ shop.name }} — All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Theme JS -->
+    {{ 'complexe.js' | asset_url | script_tag }}
+
+    {% if content_for_footer %}{{ content_for_footer }}{% endif %}
+  </body>
+</html>
