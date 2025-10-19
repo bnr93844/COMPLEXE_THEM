@@ -1,0 +1,124 @@
+[
+  {
+    "name": "Global - Appearance",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "Background color",
+        "default": "#0C0C0C"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "Text color",
+        "default": "#EAEAEA"
+      },
+      {
+        "type": "color",
+        "id": "gold_gradient_start",
+        "label": "Gold gradient start",
+        "default": "#D4AF37"
+      },
+      {
+        "type": "color",
+        "id": "gold_gradient_end",
+        "label": "Gold gradient end",
+        "default": "#F5E7B2"
+      },
+      {
+        "type": "select",
+        "id": "typography",
+        "label": "Typography preset",
+        "options": [
+          { "value": "playfair-inter", "label": "Playfair Display + Inter (recommended)" },
+          { "value": "serif-only", "label": "Serif heavy" },
+          { "value": "sans-only", "label": "Sans heavy" }
+        ],
+        "default": "playfair-inter"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo (transparent preferred)"
+      },
+      {
+        "type": "checkbox",
+        "id": "hero_video_enable",
+        "label": "Enable hero video background",
+        "default": true
+      },
+      {
+        "type": "url",
+        "id": "hero_video_src",
+        "label": "Hero video asset URL (mp4)",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Short tagline",
+        "default": "Redefine the Shape of Confidence"
+      },
+      {
+        "type": "select",
+        "id": "main_linklist",
+        "label": "Main navigation linklist",
+        "options": [
+          { "value": "main-menu", "label": "main-menu" },
+          { "value": "primary", "label": "primary" }
+        ],
+        "default": "main-menu"
+      }
+    ]
+  },
+  {
+    "name": "Checkout & Cart",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "enable_minicart",
+        "label": "Enable cart drawer",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Performance",
+    "settings": [
+      {
+        "type": "checkbox",
+        "id": "lazyload_images",
+        "label": "Lazy load images",
+        "default": true
+      },
+      {
+        "type": "select",
+        "id": "css_mode",
+        "label": "CSS mode",
+        "options": [
+          { "value": "tailwind", "label": "Tailwind (utility-first)" },
+          { "value": "classic", "label": "Classic CSS" }
+        ],
+        "default": "classic"
+      }
+    ]
+  },
+  {
+    "name": "Footer & Social",
+    "settings": [
+      {
+        "type": "text",
+        "id": "social_instagram",
+        "label": "Instagram URL",
+        "default": ""
+      },
+      {
+        "type": "text",
+        "id": "social_linkedin",
+        "label": "LinkedIn URL",
+        "default": ""
+      }
+    ]
+  }
+]
